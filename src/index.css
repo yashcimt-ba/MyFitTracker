@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+/*
+ * Dark, Apple Fitness–inspired theme.
+ * The palette is remapped at the token level so every existing utility
+ * (bg-gray-50, text-gray-500, bg-brand-50 text-brand-700 …) renders correctly
+ * on a black canvas: low shades become dark tints, high shades become bright.
+ */
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+
+  /* Surfaces */
+  --color-canvas: #000000;
+  --color-surface: #1c1c1e;
+  --color-surface-2: #2c2c2e;
+
+  /* Neutral scale – inverted for dark mode (iOS system grays) */
+  --color-gray-50: #242426;
+  --color-gray-100: #2c2c2e;
+  --color-gray-200: #3a3a3c;
+  --color-gray-300: #48484a;
+  --color-gray-400: #636366;
+  --color-gray-500: #8e8e93;
+  --color-gray-600: #aeaeb2;
+  --color-gray-700: #c7c7cc;
+  --color-gray-800: #e5e5ea;
+  --color-gray-900: #f5f5f7;
+
+  /* Brand – "exercise" lime green */
+  --color-brand-50: #18240d;
+  --color-brand-100: #213512;
+  --color-brand-200: #2e4d17;
+  --color-brand-300: #4a7322;
+  --color-brand-400: #7fd424;
+  --color-brand-500: #92e82a;
+  --color-brand-600: #a2f03c;
+  --color-brand-700: #b6f566;
+  --color-brand-800: #cdfa94;
+
+  /* Ring colours */
+  --color-move: #fa114f;
+  --color-exercise: #92e82a;
+  --color-stand: #1eeaef;
+
+  /* Semantic accents tuned for dark backgrounds */
+  --color-red-50: #2a1214;
+  --color-red-100: #3a1619;
+  --color-red-200: #4d1c20;
+  --color-red-300: #7a2a30;
+  --color-red-500: #ff453a;
+  --color-red-600: #ff453a;
+  --color-red-700: #ff6961;
+  --color-red-800: #ff8a84;
+
+  --color-amber-50: #2a2210;
+  --color-amber-400: #ffd60a;
+  --color-amber-500: #ffd60a;
+  --color-amber-600: #ffcc00;
+  --color-amber-700: #ffd60a;
+  --color-amber-800: #ffe27a;
+
+  --color-orange-50: #2d1a0c;
+  --color-orange-400: #ff9f0a;
+  --color-orange-600: #ff9f0a;
+
+  --color-sky-50: #0f2230;
+  --color-sky-400: #64d2ff;
+  --color-sky-600: #5ac8fa;
+  --color-sky-700: #64d2ff;
+
+  --color-rose-400: #ff375f;
+  --color-violet-400: #bf5af2;
+  --color-violet-500: #bf5af2;
+  --color-violet-600: #bf5af2;
+}
+
+@layer base {
+  :root { color-scheme: dark; }
+  html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; background: var(--color-canvas); }
+  body { @apply bg-canvas text-gray-900 antialiased; overscroll-behavior-y: none; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-brand-500; }
+  input[type="number"]::-webkit-inner-spin-button { opacity: 0.4; }
+  ::selection { background: color-mix(in srgb, var(--color-brand-500) 35%, transparent); }
+}
+
+@layer components {
+  .card { @apply rounded-2xl bg-surface; }
+  .input {
+    /* text-base on phones stops iOS Safari from zooming into focused fields */
+    @apply block w-full rounded-xl border border-transparent bg-surface-2 px-3.5 py-3 text-base text-gray-900 placeholder:text-gray-500
+      focus:border-brand-500 focus:ring-2 focus:ring-brand-100 focus:outline-none disabled:opacity-50 sm:py-2.5 sm:text-sm;
+  }
+  /* Inputs placed directly on the black canvas (outside a card) */
+  .card .input { @apply bg-surface-2; }
+  .label { @apply mb-1.5 block text-sm font-medium text-gray-600; }
+  .eyebrow { @apply text-[13px] font-semibold uppercase tracking-wide text-gray-500; }
+}
+
+@utility pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+@utility pt-safe { padding-top: env(safe-area-inset-top); }
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+/* Recharts tooltips / legends inherit dark text otherwise */
+.recharts-legend-item-text { color: var(--color-gray-600) !important; }
+
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sheet-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
