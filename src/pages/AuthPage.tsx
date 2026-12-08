@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { Button, TextInput } from '../components/ui';
+import { Button, PasswordInput, TextInput } from '../components/ui';
 import { useAuth } from '../hooks/useAuth';
 import { errorMessage } from '../lib/format';
 import { supabase } from '../lib/supabase';
@@ -76,7 +76,7 @@ export default function AuthPage() {
             <TextInput label="Email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
           )}
           {effectiveMode !== 'forgot' && (
-            <TextInput label={effectiveMode === 'reset' ? 'New password' : 'Password'} type="password" required minLength={8}
+            <PasswordInput label={effectiveMode === 'reset' ? 'New password' : 'Password'} required minLength={8}
               autoComplete={effectiveMode === 'signin' ? 'current-password' : 'new-password'}
               value={password} onChange={(e) => setPassword(e.target.value)} hint={effectiveMode !== 'signin' ? 'At least 8 characters' : undefined} />
           )}

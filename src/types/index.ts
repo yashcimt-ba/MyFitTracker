@@ -31,6 +31,7 @@ export interface Goals {
   fibre_g: number;
   steps: number;
   sleep_hours: number;
+  water_ml: number;
 }
 
 export interface FoodCategory {
@@ -127,6 +128,14 @@ export interface SleepCheckin {
   updated_at: string;
 }
 
+export interface WaterEntry {
+  id: string;
+  user_id: string;
+  entry_date: string;
+  amount_ml: number;
+  created_at: string;
+}
+
 export interface DailySummary {
   day: string;
   calories: number;
@@ -143,6 +152,7 @@ export interface DailySummary {
   sleep_hours: number | null;
   sleep_quality: number | null;
   energy_level: number | null;
+  water_ml: number;
 }
 
 export interface ImportBatch {

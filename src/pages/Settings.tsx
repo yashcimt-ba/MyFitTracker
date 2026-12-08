@@ -161,7 +161,7 @@ function ExportCard({ profile }: { profile: Profile }) {
         <TextInput label="To" type="date" value={end} max={todayISO()} onChange={(e) => setEnd(e.target.value)} />
       </div>
       {!valid && <p className="mt-2 text-xs text-red-600">Choose a valid range of up to 400 days.</p>}
-      <p className="mt-2 text-xs text-gray-500">Includes daily summary, food diary, workouts, steps and sleep check-ins.</p>
+      <p className="mt-2 text-xs text-gray-500">Includes daily summary, food diary, workouts, steps, sleep check-ins and water intake.</p>
       <Button className="mt-3" variant="secondary" disabled={!valid} loading={busy} onClick={async () => {
         setBusy(true);
         try { await exportRange(start, end, profile); toast.success('Export downloaded'); } catch (e) { toast.error(e); } finally { setBusy(false); }

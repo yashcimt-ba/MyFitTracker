@@ -1,6 +1,6 @@
 import * as XLSX from 'xlsx';
 import { fetchSummary } from '../api/queries';
-import type { FoodEntry, Profile, SleepCheckin, StepEntry, WorkoutLog } from '../types';
+import type { FoodEntry, Profile, SleepCheckin, StepEntry, WaterEntry, WorkoutLog } from '../types';
 import { calculateBmr, dailyEnergy } from './energy';
 import { supabase, unwrap } from './supabase';
 
@@ -28,12 +28,13 @@ export function summaryEnergy(s: { exercise_kcal: number; exercise_min: number; 
 
 /** Export all actual logged data for a date range to a multi-sheet .xlsx file. */
 export async function exportRange(start: string, end: string, profile: Profile | undefined) {
-  const [summary, food, workouts, steps, sleep] = await Promise.all([
+  const [summary, food, workouts, steps, sleep, water] = await Promise.all([
     fetchSummary(start, end),
     fetchAll<FoodEntry>('food_entries', 'entry_date', start, end, ['entry_date', 'created_at']),
     fetchAll<WorkoutLog>('workout_logs', 'log_date', start, end, ['log_date', 'created_at']),
     fetchAll<StepEntry>('step_entries', 'entry_date', start, end, ['entry_date']),
     fetchAll<SleepCheckin>('sleep_checkins', 'entry_date', start, end, ['entry_date']),
+    fetchAll<WaterEntry>('water_entries', 'entry_date', start, end, ['entry_date', 'created_at']),
   ]);
 
   const wb = XLSX.utils.book_new();
@@ -46,7 +47,7 @@ export async function exportRange(start: string, end: string, profile: Profile |
       Date: s.day, 'Calories In': Math.round(s.calories), 'Protein (g)': s.protein_g, 'Carbs (g)': s.carbs_g, 'Fat (g)': s.fat_g, 'Fibre (g)': s.fibre_g,
       'Resting kcal': e.resting, 'Step kcal': e.stepActivity, 'Exercise kcal (logged)': e.exerciseLogged, 'Exercise kcal (net)': e.exerciseNet,
       'Total Burned': e.totalBurned, Balance: s.food_entries ? Math.round(s.calories - e.totalBurned) : null,
-      Steps: s.steps, 'Exercise min': s.exercise_min, 'Sleep h': s.sleep_hours, 'Sleep quality': s.sleep_quality, Energy: s.energy_level,
+      Steps: s.steps, 'Exercise min': s.exercise_min, 'Sleep h': s.sleep_hours, 'Sleep quality': s.sleep_quality, Energy: s.energy_level, 'Water (ml)': s.water_ml,
     };
   }), ['Date']);
   add('Food Diary', food.map((f) => ({
@@ -59,6 +60,7 @@ export async function exportRange(start: string, end: string, profile: Profile |
   })), ['Date', 'Category', 'Exercise']);
   add('Steps', steps.map((s) => ({ Date: s.entry_date, Steps: s.steps })), ['Date', 'Steps']);
   add('Sleep & Energy', sleep.map((s) => ({ Date: s.entry_date, 'Sleep hours': Number(s.sleep_hours), 'Sleep quality (1-5)': s.sleep_quality, 'Energy (1-5)': s.energy_level, Notes: s.notes ?? '' })), ['Date']);
+  add('Water', water.map((w) => ({ Date: w.entry_date, Time: new Date(w.created_at).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }), 'Amount (ml)': w.amount_ml })), ['Date', 'Time', 'Amount (ml)']);
 
   XLSX.writeFile(wb, `myfit-export-${start}_to_${end}.xlsx`, { compression: true });
 }

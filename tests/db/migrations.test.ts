@@ -241,6 +241,24 @@ describe('steps, sleep and daily summary', () => {
     expect(Number(bob[0].exercise_kcal)).toBe(0);
   });
 
+  it('logs multiple water entries per day, summed in daily_summary', async () => {
+    await as(ALICE, `insert into public.water_entries (entry_date, amount_ml) values ('2026-12-01', 250), ('2026-12-01', 500), ('2026-12-02', 300)`);
+    const rows = await as<Record<string, number>>(ALICE, `select day, water_ml from public.daily_summary('2026-11-30', '2026-12-02')`);
+    expect(rows.map((r) => r.water_ml)).toEqual([0, 750, 300]);
+    const [g] = await as<{ water_ml: number }>(ALICE, `select water_ml from public.goals`);
+    expect(g.water_ml).toBe(2500);
+  });
+
+  it('validates water amounts and isolates users', async () => {
+    await expectError(as(ALICE, `insert into public.water_entries (entry_date, amount_ml) values ('2026-12-01', 0)`), /check constraint/);
+    await expectError(as(ALICE, `insert into public.water_entries (entry_date, amount_ml) values ('2026-12-01', 6000)`), /check constraint/);
+    expect(await as(BOB, `select * from public.water_entries`)).toHaveLength(0);
+    await expectError(as(BOB, `insert into public.water_entries (user_id, entry_date, amount_ml) values ($1, '2026-12-01', 250)`, [ALICE]), /row-level security/);
+    const bob = await as<{ water_ml: number }>(BOB, `select water_ml from public.daily_summary('2026-12-01', '2026-12-01')`);
+    expect(bob[0].water_ml).toBe(0);
+    await expectError(as(ALICE, `update public.goals set water_ml = 20000`), /check constraint/);
+  });
+
   it('anonymous role has no table access', async () => {
     await db.exec(`set role anon`);
     await expect(db.query(`select * from public.foods`)).rejects.toThrow(/permission denied/);

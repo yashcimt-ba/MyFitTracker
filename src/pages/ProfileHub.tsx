@@ -1,4 +1,4 @@
-import { BookOpen, ChevronRight, FileSpreadsheet, ListChecks, LogOut, Moon, Settings, Target } from 'lucide-react';
+import { BookOpen, ChevronRight, Droplet, FileSpreadsheet, ListChecks, LogOut, Moon, Settings, Target } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useProfile } from '../api/queries';
 import { Badge } from '../components/ui';
@@ -7,8 +7,9 @@ import { Avatar } from './Settings';
 
 const GROUPS = [
   [
-    { to: '/goals', label: 'Goals', desc: 'Calorie, macro, step & sleep targets', icon: Target, color: '#fa114f' },
+    { to: '/goals', label: 'Goals', desc: 'Calorie, macro, step, sleep & water targets', icon: Target, color: '#fa114f' },
     { to: '/sleep', label: 'Sleep & Energy', desc: 'Daily check-in', icon: Moon, color: '#bf5af2' },
+    { to: '/water', label: 'Water Intake', desc: 'Log drinks through the day', icon: Droplet, color: '#40c8e0' },
   ],
   [
     { to: '/foods', label: 'Food Library', desc: 'Search & custom foods', icon: BookOpen, color: '#ff9f0a' },

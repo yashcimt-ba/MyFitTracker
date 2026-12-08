@@ -8,7 +8,7 @@ import { Button, Card, EmptyState, IconButton, PageHeader, QueryState, Segmented
 import { useToast } from '../hooks/useToast';
 import { shortDate, toISODate, todayISO, weekday } from '../lib/dates';
 import { exportRange, summaryEnergy } from '../lib/export';
-import { fmt1, fmtInt } from '../lib/format';
+import { fmt1, fmtInt, fmtWater } from '../lib/format';
 
 type Period = 'week' | 'month' | 'custom';
 
@@ -49,6 +49,7 @@ export default function Reports() {
     const foodDays = rows.filter((r) => r.food_entries > 0);
     const stepDays = rows.filter((r) => r.steps > 0);
     const sleepDays = rows.filter((r) => r.sleep_hours !== null);
+    const waterDays = rows.filter((r) => r.water_ml > 0);
     const avg = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
     return {
       days: rows.length,
@@ -68,10 +69,12 @@ export default function Reports() {
       avgSleep: avg(sleepDays.map((r) => r.sleep_hours!)),
       avgEnergy: avg(sleepDays.map((r) => r.energy_level!)),
       sleepDays: sleepDays.length,
+      avgWater: avg(waterDays.map((r) => r.water_ml)),
+      waterDays: waterDays.length,
     };
   }, [rows]);
 
-  const hasData = rows.some((r) => r.food_entries || r.workouts || r.steps || r.sleep_hours !== null);
+  const hasData = rows.some((r) => r.food_entries || r.workouts || r.steps || r.water_ml || r.sleep_hours !== null);
   const xFmt = period === 'week' ? weekday : shortDate;
 
   function shift(dir: 1 | -1) {
@@ -111,10 +114,10 @@ export default function Reports() {
       {validRange && (
         <QueryState query={summary} loading={<div className="grid gap-4 sm:grid-cols-4">{Array.from({ length: 8 }).map((_, i) => <Skeleton key={i} className="h-24" />)}</div>}>
           {() => !hasData ? (
-            <EmptyState icon={<BarChart3 className="h-5 w-5" />} title="No data logged in this period" description="Reports are built only from what you actually log – food, workouts, steps and sleep." />
+            <EmptyState icon={<BarChart3 className="h-5 w-5" />} title="No data logged in this period" description="Reports are built only from what you actually log – food, workouts, steps, sleep and water." />
           ) : (
             <div className="space-y-4">
-              <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+              <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-5">
                 <Kpi label="Avg calories in" value={fmtInt(stats.avgIn)} unit="kcal" sub={`${stats.foodDays} of ${stats.days} days with food logged`} target={goals.data?.calories} />
                 <Kpi label="Avg total burned" value={fmtInt(stats.avgBurned)} unit="kcal" sub="On food-logged days" />
                 <Kpi label="Avg balance" value={stats.avgBalance === null ? '–' : `${stats.avgBalance > 0 ? '+' : ''}${fmtInt(stats.avgBalance)}`} unit="kcal" sub={stats.avgBalance !== null && stats.avgBalance < 0 ? 'Average deficit' : 'Average surplus'} />
@@ -123,6 +126,7 @@ export default function Reports() {
                 <Kpi label="Avg fibre" value={fmt1(stats.avgFibre)} unit="g" target={goals.data?.fibre_g} />
                 <Kpi label="Avg steps" value={fmtInt(stats.avgSteps)} sub={`${stats.stepDays} days logged`} target={goals.data?.steps} />
                 <Kpi label="Avg sleep" value={fmt1(stats.avgSleep)} unit="h" sub={stats.avgEnergy !== null ? `Energy ${fmt1(stats.avgEnergy)}/5 · ${stats.sleepDays} check-ins` : 'No check-ins'} />
+                <Kpi label="Avg water" value={stats.avgWater === null ? '–' : fmtWater(Math.round(stats.avgWater))} sub={`${stats.waterDays} days logged`} />
               </div>
 
               <div className="grid gap-4 lg:grid-cols-2">
@@ -140,8 +144,11 @@ export default function Reports() {
                 <Card title="Exercise minutes">
                   <BarsChart data={rows} xKey="day" labelFmt={xFmt} unit="min" series={[{ key: 'exercise_min', name: 'Exercise', color: SERIES.brand }]} />
                 </Card>
-                <Card title="Sleep hours" subtitle={`Goal ${fmt1(goals.data?.sleep_hours)} h`} className="lg:col-span-2">
+                <Card title="Sleep hours" subtitle={`Goal ${fmt1(goals.data?.sleep_hours)} h`}>
                   <LinesChart data={rows} xKey="day" labelFmt={xFmt} unit="h" series={[{ key: 'sleep_hours', name: 'Sleep', color: SERIES.s1 }]} />
+                </Card>
+                <Card title="Water intake" subtitle={`Goal ${fmtWater(goals.data?.water_ml)}`}>
+                  <BarsChart data={rows} xKey="day" labelFmt={xFmt} unit="ml" goal={goals.data?.water_ml || undefined} series={[{ key: 'water_ml', name: 'Water', color: SERIES.s3 }]} />
                 </Card>
               </div>
 
@@ -149,7 +156,7 @@ export default function Reports() {
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm">
                     <thead className="bg-surface-2/60 text-left text-xs uppercase tracking-wide text-gray-500">
-                      <tr>{['Date', 'In', 'Burned', 'Balance', 'Protein', 'Carbs', 'Fat', 'Fibre', 'Steps', 'Exercise', 'Sleep', 'Energy'].map((h, i) =>
+                      <tr>{['Date', 'In', 'Burned', 'Balance', 'Protein', 'Carbs', 'Fat', 'Fibre', 'Steps', 'Exercise', 'Sleep', 'Energy', 'Water'].map((h, i) =>
                         <th key={h} className={`whitespace-nowrap px-3 py-2 font-medium ${i ? 'text-right' : 'sticky left-0 z-10 bg-surface'}`}>{h}</th>)}</tr>
                     </thead>
                     <tbody className="divide-y divide-gray-100">
@@ -168,6 +175,7 @@ export default function Reports() {
                           <td className="px-3 py-2 text-right tabular-nums">{r.exercise_min ? `${r.exercise_min} min` : '–'}</td>
                           <td className="px-3 py-2 text-right tabular-nums">{r.sleep_hours !== null ? `${fmt1(r.sleep_hours)} h` : '–'}</td>
                           <td className="px-3 py-2 text-right tabular-nums">{r.energy_level ?? '–'}</td>
+                          <td className="px-3 py-2 text-right tabular-nums">{r.water_ml ? fmtWater(r.water_ml) : '–'}</td>
                         </tr>
                       ))}
                     </tbody>

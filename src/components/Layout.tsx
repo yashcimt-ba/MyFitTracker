@@ -1,6 +1,6 @@
 import clsx from 'clsx';
 import {
-  Activity, BarChart3, BookOpen, Dumbbell, FileSpreadsheet, Footprints, Home, LayoutDashboard, ListChecks, LogOut,
+  Activity, BarChart3, BookOpen, Droplet, Dumbbell, FileSpreadsheet, Footprints, Home, LayoutDashboard, ListChecks, LogOut,
   Moon, Settings, Target, User, Utensils, Apple,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
@@ -18,6 +18,7 @@ const WEB_NAV = [
   { to: '/activity', label: 'Activity & Steps', icon: Footprints },
   { to: '/reports', label: 'Reports', icon: BarChart3 },
   { to: '/sleep', label: 'Sleep & Energy', icon: Moon },
+  { to: '/water', label: 'Water Intake', icon: Droplet },
   { to: '/goals', label: 'Goals', icon: Target },
   { to: '/settings', label: 'Settings', icon: Settings },
 ];
@@ -25,7 +26,7 @@ const WEB_NAV = [
 const MOBILE_NAV = [
   { to: '/', label: 'Summary', icon: Home, match: ['/'] },
   { to: '/diary', label: 'Food', icon: Apple, match: ['/diary', '/foods', '/import'] },
-  { to: '/activity', label: 'Activity', icon: Activity, match: ['/activity', '/workouts', '/sleep'] },
+  { to: '/activity', label: 'Activity', icon: Activity, match: ['/activity', '/workouts', '/sleep', '/water'] },
   { to: '/reports', label: 'Trends', icon: BarChart3, match: ['/reports'] },
   { to: '/profile', label: 'Profile', icon: User, match: ['/profile', '/goals', '/settings', '/workout-master'] },
 ];
@@ -33,7 +34,7 @@ const MOBILE_NAV = [
 /** Secondary tabs shown on mobile within the Food and Activity sections. */
 const SECTION_TABS: Record<string, { to: string; label: string }[]> = {
   food: [{ to: '/diary', label: 'Diary' }, { to: '/foods', label: 'Library' }, { to: '/import', label: 'Import' }],
-  activity: [{ to: '/activity', label: 'Steps' }, { to: '/workouts', label: 'Workouts' }, { to: '/sleep', label: 'Sleep' }],
+  activity: [{ to: '/activity', label: 'Steps' }, { to: '/workouts', label: 'Workouts' }, { to: '/sleep', label: 'Sleep' }, { to: '/water', label: 'Water' }],
 };
 
 function Logo() {
@@ -52,7 +53,7 @@ export default function Layout() {
   const { signOut, user } = useAuth();
   const profile = useProfile();
   const isAdmin = profile.data?.role === 'admin';
-  const section = ['/diary', '/foods', '/import'].includes(pathname) ? 'food' : ['/activity', '/workouts', '/sleep'].includes(pathname) ? 'activity' : null;
+  const section = ['/diary', '/foods', '/import'].includes(pathname) ? 'food' : ['/activity', '/workouts', '/sleep', '/water'].includes(pathname) ? 'activity' : null;
   const scrolled = useScrolled();
 
   // iOS-style: each screen starts at the top when you switch tabs
