@@ -1,6 +1,6 @@
 import clsx from 'clsx';
-import { AlertTriangle, ChevronLeft, ChevronRight, Inbox, Loader2, X } from 'lucide-react';
-import { useEffect, useId, useRef, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
+import { AlertTriangle, ChevronLeft, ChevronRight, Eye, EyeOff, Inbox, Loader2, X } from 'lucide-react';
+import { useEffect, useId, useRef, useState, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
 import { errorMessage } from '../lib/format';
 import { prettyDate, shiftDate, todayISO } from '../lib/dates';
 
@@ -61,6 +61,25 @@ export function TextInput({ label, error, hint, className, ...rest }: FieldProps
   return (
     <Field id={id} label={label} error={error} hint={hint} className={className}>
       <input id={id} className={clsx('input', error && 'border-red-300')} aria-invalid={!!error} aria-describedby={error ? `${id}-err` : undefined} {...rest} />
+    </Field>
+  );
+}
+
+/** Password field with a show/hide (eye) toggle. */
+export function PasswordInput({ label, error, hint, className, ...rest }: FieldProps & Omit<InputHTMLAttributes<HTMLInputElement>, 'type'>) {
+  const id = useId();
+  const [visible, setVisible] = useState(false);
+  return (
+    <Field id={id} label={label} error={error} hint={hint} className={className}>
+      <div className="relative">
+        <input id={id} type={visible ? 'text' : 'password'} className={clsx('input pr-11', error && 'border-red-300')}
+          aria-invalid={!!error} aria-describedby={error ? `${id}-err` : undefined} autoCapitalize="none" autoCorrect="off" spellCheck={false} {...rest} />
+        <button type="button" onClick={() => setVisible((v) => !v)} aria-label={visible ? 'Hide password' : 'Show password'} aria-pressed={visible}
+          title={visible ? 'Hide password' : 'Show password'}
+          className="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-xl text-gray-500 hover:text-gray-800 focus-visible:text-gray-800">
+          {visible ? <EyeOff className="h-[18px] w-[18px]" /> : <Eye className="h-[18px] w-[18px]" />}
+        </button>
+      </div>
     </Field>
   );
 }

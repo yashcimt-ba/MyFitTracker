@@ -1,5 +1,5 @@
 import { format, parseISO } from 'date-fns';
-import { Dumbbell, Flame, Footprints, Moon, Plus, Scale, Utensils, Zap } from 'lucide-react';
+import { Droplet, Dumbbell, Flame, Footprints, Moon, Plus, Scale, Utensils, Zap } from 'lucide-react';
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useSaveSteps } from '../api/queries';
@@ -10,14 +10,14 @@ import { Button, Card, DateNav, ErrorState, IconButton, ProgressBar, Skeleton } 
 import { useDayData } from '../hooks/useDayData';
 import { useToast } from '../hooks/useToast';
 import { todayISO } from '../lib/dates';
-import { fmt1, fmtInt } from '../lib/format';
+import { fmt1, fmtInt, fmtWater } from '../lib/format';
 import { sumNutrition } from '../lib/nutrition';
 import { MEALS, type Meal } from '../types';
 import { Avatar } from './Settings';
 
 const RING = { move: '#fa114f', exercise: '#92e82a', stand: '#1eeaef' };
 
-function Tile({ label, value, unit, sub, color, icon, to }: { label: string; value: string; unit?: string; sub?: ReactNode; color: string; icon: ReactNode; to?: string }) {
+function Tile({ label, value, unit, sub, color, icon, to, className }: { label: string; value: string; unit?: string; sub?: ReactNode; color: string; icon: ReactNode; to?: string; className?: string }) {
   const body = (
     <>
       <div className="flex items-center justify-between">
@@ -28,7 +28,7 @@ function Tile({ label, value, unit, sub, color, icon, to }: { label: string; val
       {sub && <p className="mt-1.5 text-xs leading-snug text-gray-500">{sub}</p>}
     </>
   );
-  const cls = 'card block p-4 transition-colors active:bg-surface-2';
+  const cls = `card block p-4 transition-colors active:bg-surface-2 ${className ?? ''}`;
   return to ? <Link to={to} className={cls}>{body}</Link> : <div className={cls}>{body}</div>;
 }
 
@@ -92,7 +92,7 @@ export default function Dashboard() {
 
           <section aria-labelledby="highlights-h">
             <h2 id="highlights-h" className="mb-2 text-[22px] font-bold tracking-tight">Highlights</h2>
-            <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
               <Tile label="Burned" color="#ff9f0a" icon={<Flame className="h-5 w-5" />} value={fmtInt(d.energy.totalBurned)} unit="kcal" sub="Resting + steps + exercise" />
               <Tile label="Balance" color={d.balance > 0 ? '#ff453a' : '#30d158'} icon={<Scale className="h-5 w-5" />}
                 value={`${d.balance > 0 ? '+' : ''}${fmtInt(d.balance)}`} unit="kcal"
@@ -103,6 +103,9 @@ export default function Dashboard() {
               <Tile label="Sleep" color="#bf5af2" icon={<Moon className="h-5 w-5" />} to={`/sleep${dq}`}
                 value={d.sleep ? fmt1(d.sleep.sleep_hours) : '–'} unit="hr"
                 sub={d.sleep ? <span className="inline-flex items-center gap-1">Energy {d.sleep.energy_level}/5 <Zap className="h-3 w-3 text-amber-500" /></span> : 'Tap to check in'} />
+              <Tile label="Water" color="#40c8e0" icon={<Droplet className="h-5 w-5" />} to={`/water${dq}`} className="col-span-2 lg:col-span-1"
+                value={d.waterMl >= 1000 ? fmt1(d.waterMl / 1000) : fmtInt(d.waterMl)} unit={d.waterMl >= 1000 ? 'L' : 'ml'}
+                sub={d.goals.water_ml ? `${Math.min(100, Math.round((d.waterMl / d.goals.water_ml) * 100))}% of ${fmtWater(d.goals.water_ml)}` : 'Tap to log'} />
             </div>
           </section>
 

@@ -6,7 +6,7 @@ import { calculateBmr } from '../lib/energy';
 import { fmtInt } from '../lib/format';
 import type { Goals as GoalsT } from '../types';
 
-type Key = 'calories' | 'protein_g' | 'carbs_g' | 'fat_g' | 'fibre_g' | 'steps' | 'sleep_hours';
+type Key = 'calories' | 'protein_g' | 'carbs_g' | 'fat_g' | 'fibre_g' | 'steps' | 'sleep_hours' | 'water_ml';
 const FIELDS: { key: Key; label: string; unit: string; min: number; max: number; step?: string; int?: boolean }[] = [
   { key: 'calories', label: 'Calories', unit: 'kcal / day', min: 800, max: 6000, int: true },
   { key: 'protein_g', label: 'Protein', unit: 'g / day', min: 0, max: 500, int: true },
@@ -15,6 +15,7 @@ const FIELDS: { key: Key; label: string; unit: string; min: number; max: number;
   { key: 'fibre_g', label: 'Fibre', unit: 'g / day', min: 0, max: 150, int: true },
   { key: 'steps', label: 'Steps', unit: 'steps / day', min: 0, max: 100000, int: true },
   { key: 'sleep_hours', label: 'Sleep', unit: 'hours / night', min: 3, max: 14, step: '0.5' },
+  { key: 'water_ml', label: 'Water', unit: 'ml / day', min: 0, max: 10000, step: '50', int: true },
 ];
 
 export default function Goals() {

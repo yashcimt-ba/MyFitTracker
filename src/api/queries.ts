@@ -7,7 +7,7 @@ import { useAuth } from '../hooks/useAuth';
 import { affected, supabase, unwrap } from '../lib/supabase';
 import type {
   DailySummary, Exercise, ExerciseCategory, Food, FoodCategory, FoodEntry, Goals, ImportBatch, Meal,
-  Profile, SleepCheckin, StepEntry, WorkoutLog,
+  Profile, SleepCheckin, StepEntry, WaterEntry, WorkoutLog,
 } from '../types';
 
 const num = <T extends object>(row: T, keys: (keyof T)[]): T => {
@@ -28,6 +28,7 @@ export const qk = {
   workouts: (start: string, end: string) => ['workouts', start, end] as const,
   steps: (start: string, end: string) => ['steps', start, end] as const,
   sleep: (start: string, end: string) => ['sleep', start, end] as const,
+  water: (start: string, end: string) => ['water', start, end] as const,
   summary: (start: string, end: string) => ['summary', start, end] as const,
   imports: ['imports'] as const,
   users: ['users'] as const,
@@ -370,6 +371,35 @@ export function useDeleteSleep() {
     mutationFn: async (entry_date: string) =>
       affected(await supabase.from('sleep_checkins').delete().eq('user_id', user!.id).eq('entry_date', entry_date).select()),
     onSuccess: () => invalidate('sleep', 'summary'),
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Water intake – many entries per day; the day's total is their sum.
+// ---------------------------------------------------------------------------
+export function useWater(start: string, end: string) {
+  return useQuery({
+    queryKey: qk.water(start, end),
+    queryFn: async () =>
+      unwrap(await supabase.from('water_entries').select('*').gte('entry_date', start).lte('entry_date', end)
+        .order('entry_date', { ascending: false }).order('created_at', { ascending: false })) as WaterEntry[],
+  });
+}
+
+export function useAddWater() {
+  const invalidate = useInvalidate();
+  return useMutation({
+    mutationFn: async (input: { entry_date: string; amount_ml: number }) =>
+      unwrap(await supabase.from('water_entries').insert(input).select().single()) as WaterEntry,
+    onSuccess: () => invalidate('water', 'summary'),
+  });
+}
+
+export function useDeleteWater() {
+  const invalidate = useInvalidate();
+  return useMutation({
+    mutationFn: async (id: string) => affected(await supabase.from('water_entries').delete().eq('id', id).select()),
+    onSuccess: () => invalidate('water', 'summary'),
   });
 }
 

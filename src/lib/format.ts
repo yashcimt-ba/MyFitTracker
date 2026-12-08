@@ -19,3 +19,9 @@ export function errorMessage(e: unknown): string {
   if (/Failed to fetch|NetworkError/i.test(err.message ?? '')) return 'Network error – check your connection and try again.';
   return err.message || 'Something went wrong';
 }
+
+/** Water volume: 750 → "750 ml", 2250 → "2.25 L". */
+export const fmtWater = (ml: number | null | undefined) => {
+  const n = ml ?? 0;
+  return n >= 1000 ? `${Number((n / 1000).toFixed(2))} L` : `${fmtInt(n)} ml`;
+};

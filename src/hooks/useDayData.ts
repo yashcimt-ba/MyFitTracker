@@ -1,4 +1,4 @@
-import { useDiary, useGoals, useProfile, useSleep, useSteps, useWorkouts } from '../api/queries';
+import { useDiary, useGoals, useProfile, useSleep, useSteps, useWater, useWorkouts } from '../api/queries';
 import { calculateBmr, dailyEnergy } from '../lib/energy';
 import { sumNutrition } from '../lib/nutrition';
 
@@ -10,8 +10,9 @@ export function useDayData(date: string) {
   const workouts = useWorkouts(date, date);
   const steps = useSteps(date, date);
   const sleep = useSleep(date, date);
+  const water = useWater(date, date);
 
-  const queries = [profile, goals, diary, workouts, steps, sleep];
+  const queries = [profile, goals, diary, workouts, steps, sleep, water];
   const isPending = queries.some((q) => q.isPending);
   const error = queries.find((q) => q.error)?.error ?? null;
 
@@ -31,6 +32,8 @@ export function useDayData(date: string) {
     steps: stepCount,
     hasStepEntry: (steps.data?.length ?? 0) > 0,
     sleep: sleep.data?.[0] ?? null,
+    waterEntries: water.data ?? [],
+    waterMl: (water.data ?? []).reduce((s, w) => s + w.amount_ml, 0),
     bmr,
     consumed,
     energy,
