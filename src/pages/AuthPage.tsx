@@ -64,7 +64,7 @@ export default function AuthPage() {
           <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-500 text-black shadow-[0_0_40px_rgba(146,232,42,0.35)]">
             <svg viewBox="0 0 32 32" className="h-7 w-7" aria-hidden><path d="M9 17l4 4 10-10" stroke="currentColor" strokeWidth="3.2" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </div>
-          <h1 className="text-3xl font-bold tracking-tight">MyFit Tracker</h1>
+          <h1 className="text-3xl font-bold tracking-tight">MyFit Tracker </h1>
           <p className="mt-1 text-sm text-gray-500">Nutrition, workouts, steps & sleep – in one place.</p>
         </div>
         <form onSubmit={submit} className="card space-y-4 p-6" noValidate>
