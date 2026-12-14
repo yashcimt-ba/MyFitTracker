@@ -1,8 +1,8 @@
 import { format, parseISO } from 'date-fns';
-import { Droplet, Dumbbell, Flame, Footprints, Moon, Plus, Scale, Utensils, Zap } from 'lucide-react';
+import { Droplet, Dumbbell, Flame, Footprints, Moon, Pill, Plus, Scale, Utensils, Zap } from 'lucide-react';
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { useSaveSteps } from '../api/queries';
+import { useMedicines, useMedicineIntakes, useSaveSteps } from '../api/queries';
 import ActivityRings from '../components/ActivityRings';
 import AddFoodModal from '../components/AddFoodModal';
 import EnergyBreakdown from '../components/EnergyBreakdown';
@@ -48,8 +48,16 @@ export default function Dashboard() {
   const date = params.get('date') ?? todayISO();
   const setDate = (d: string) => setParams(d === todayISO() ? {} : { date: d }, { replace: true });
   const d = useDayData(date);
+  const medicines = useMedicines();
+  const medicineIntakes = useMedicineIntakes(date);
   const [addMeal, setAddMeal] = useState<Meal | null>(null);
   const dq = date !== todayISO() ? `?date=${date}` : '';
+  const takenMedicines = (medicines.data ?? []).filter((medicine) =>
+    medicineIntakes.data?.some((intake) => intake.medicine_id === medicine.id && intake.status === 'taken'),
+  ).length;
+  const medicineSummary = medicines.isPending || medicineIntakes.isPending || medicines.isError || medicineIntakes.isError
+    ? 'Open daily log'
+    : `${takenMedicines} of ${medicines.data?.length ?? 0} taken`;
 
   return (
     <>
@@ -106,6 +114,8 @@ export default function Dashboard() {
               <Tile label="Water" color="#40c8e0" icon={<Droplet className="h-5 w-5" />} to={`/water${dq}`} className="col-span-2 lg:col-span-1"
                 value={d.waterMl >= 1000 ? fmt1(d.waterMl / 1000) : fmtInt(d.waterMl)} unit={d.waterMl >= 1000 ? 'L' : 'ml'}
                 sub={d.goals.water_ml ? `${Math.min(100, Math.round((d.waterMl / d.goals.water_ml) * 100))}% of ${fmtWater(d.goals.water_ml)}` : 'Tap to log'} />
+              <Tile label="Medicines" color="#bf5af2" icon={<Pill className="h-5 w-5" />} to={`/medicines${dq}`} className="col-span-2 lg:col-span-1"
+                value={medicines.isPending || medicines.isError ? '—' : `${takenMedicines}/${medicines.data?.length ?? 0}`} sub={medicineSummary} />
             </div>
           </section>
 
