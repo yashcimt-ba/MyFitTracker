@@ -136,6 +136,27 @@ export interface WaterEntry {
   created_at: string;
 }
 
+export type MedicineStatus = 'taken' | 'skipped';
+export interface Medicine {
+  id: string;
+  user_id: string;
+  name: string;
+  dose: string | null;
+  frequency: string | null;
+  instructions: string | null;
+  is_active: boolean;
+  created_at: string;
+}
+export interface MedicineIntake {
+  id: string;
+  user_id: string;
+  medicine_id: string;
+  entry_date: string;
+  status: MedicineStatus;
+  medicine_name?: string;
+  created_at: string;
+}
+
 export interface DailySummary {
   day: string;
   calories: number;

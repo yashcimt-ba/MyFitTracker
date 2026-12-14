@@ -1,7 +1,7 @@
 import clsx from 'clsx';
 import {
   Activity, BarChart3, BookOpen, Droplet, Dumbbell, FileSpreadsheet, Footprints, Home, LayoutDashboard, ListChecks, LogOut,
-  Moon, Settings, Target, User, Utensils, Apple,
+  Moon, Settings, Target, User, Utensils, Apple, Pill,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
@@ -19,6 +19,7 @@ const WEB_NAV = [
   { to: '/reports', label: 'Reports', icon: BarChart3 },
   { to: '/sleep', label: 'Sleep & Energy', icon: Moon },
   { to: '/water', label: 'Water Intake', icon: Droplet },
+  { to: '/medicines', label: 'Medicine Intake', icon: Pill },
   { to: '/goals', label: 'Goals', icon: Target },
   { to: '/settings', label: 'Settings', icon: Settings },
 ];
@@ -26,7 +27,7 @@ const WEB_NAV = [
 const MOBILE_NAV = [
   { to: '/', label: 'Summary', icon: Home, match: ['/'] },
   { to: '/diary', label: 'Food', icon: Apple, match: ['/diary', '/foods', '/import'] },
-  { to: '/activity', label: 'Activity', icon: Activity, match: ['/activity', '/workouts', '/sleep', '/water'] },
+  { to: '/activity', label: 'Activity', icon: Activity, match: ['/activity', '/workouts', '/sleep', '/water', '/medicines'] },
   { to: '/reports', label: 'Trends', icon: BarChart3, match: ['/reports'] },
   { to: '/profile', label: 'Profile', icon: User, match: ['/profile', '/goals', '/settings', '/workout-master'] },
 ];
@@ -34,7 +35,7 @@ const MOBILE_NAV = [
 /** Secondary tabs shown on mobile within the Food and Activity sections. */
 const SECTION_TABS: Record<string, { to: string; label: string }[]> = {
   food: [{ to: '/diary', label: 'Diary' }, { to: '/foods', label: 'Library' }, { to: '/import', label: 'Import' }],
-  activity: [{ to: '/activity', label: 'Steps' }, { to: '/workouts', label: 'Workouts' }, { to: '/sleep', label: 'Sleep' }, { to: '/water', label: 'Water' }],
+  activity: [{ to: '/activity', label: 'Steps' }, { to: '/workouts', label: 'Workouts' }, { to: '/sleep', label: 'Sleep' }, { to: '/water', label: 'Water' }, { to: '/medicines', label: 'Meds' }],
 };
 
 function Logo() {
@@ -53,7 +54,7 @@ export default function Layout() {
   const { signOut, user } = useAuth();
   const profile = useProfile();
   const isAdmin = profile.data?.role === 'admin';
-  const section = ['/diary', '/foods', '/import'].includes(pathname) ? 'food' : ['/activity', '/workouts', '/sleep', '/water'].includes(pathname) ? 'activity' : null;
+  const section = ['/diary', '/foods', '/import'].includes(pathname) ? 'food' : ['/activity', '/workouts', '/sleep', '/water', '/medicines'].includes(pathname) ? 'activity' : null;
   const scrolled = useScrolled();
 
   // iOS-style: each screen starts at the top when you switch tabs

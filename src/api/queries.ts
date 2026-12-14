@@ -7,7 +7,7 @@ import { useAuth } from '../hooks/useAuth';
 import { affected, supabase, unwrap } from '../lib/supabase';
 import type {
   DailySummary, Exercise, ExerciseCategory, Food, FoodCategory, FoodEntry, Goals, ImportBatch, Meal,
-  Profile, SleepCheckin, StepEntry, WaterEntry, WorkoutLog,
+  Medicine, MedicineIntake, MedicineStatus, Profile, SleepCheckin, StepEntry, WaterEntry, WorkoutLog,
 } from '../types';
 
 const num = <T extends object>(row: T, keys: (keyof T)[]): T => {
@@ -29,6 +29,8 @@ export const qk = {
   steps: (start: string, end: string) => ['steps', start, end] as const,
   sleep: (start: string, end: string) => ['sleep', start, end] as const,
   water: (start: string, end: string) => ['water', start, end] as const,
+  medicines: ['medicines'] as const,
+  medicineIntakes: (date: string) => ['medicine-intakes', date] as const,
   summary: (start: string, end: string) => ['summary', start, end] as const,
   imports: ['imports'] as const,
   users: ['users'] as const,
@@ -400,6 +402,63 @@ export function useDeleteWater() {
   return useMutation({
     mutationFn: async (id: string) => affected(await supabase.from('water_entries').delete().eq('id', id).select()),
     onSuccess: () => invalidate('water', 'summary'),
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Medicine schedule and daily intake log
+// ---------------------------------------------------------------------------
+export function useMedicines() {
+  return useQuery({
+    queryKey: qk.medicines,
+    queryFn: async () => unwrap(await supabase.from('medicines').select('*').eq('is_active', true).order('name')) as Medicine[],
+  });
+}
+
+export function useSaveMedicine() {
+  const { user } = useAuth();
+  const invalidate = useInvalidate();
+  return useMutation({
+    mutationFn: async (input: { name: string; dose?: string; frequency?: string; instructions?: string }) =>
+      unwrap(await supabase.from('medicines').insert({ ...input, user_id: user!.id, name: input.name.trim() }).select().single()) as Medicine,
+    onSuccess: () => invalidate('medicines'),
+  });
+}
+
+export function useImportMedicines() {
+  const { user } = useAuth();
+  const invalidate = useInvalidate();
+  return useMutation({
+    mutationFn: async (rows: { name: string; dose?: string; frequency?: string; instructions?: string }[]) =>
+      unwrap(await supabase.from('medicines').insert(rows.map((row) => ({ ...row, user_id: user!.id, name: row.name.trim() })).filter((row) => row.name)).select()) as Medicine[],
+    onSuccess: () => invalidate('medicines'),
+  });
+}
+
+export function useDeleteMedicine() {
+  const invalidate = useInvalidate();
+  return useMutation({
+    mutationFn: async (id: string) => affected(await supabase.from('medicines').update({ is_active: false }).eq('id', id).select()),
+    onSuccess: () => invalidate('medicines'),
+  });
+}
+
+export function useMedicineIntakes(date: string) {
+  return useQuery({
+    queryKey: qk.medicineIntakes(date),
+    queryFn: async () => unwrap(await supabase.from('medicine_intakes').select('*').eq('entry_date', date).order('created_at')) as MedicineIntake[],
+  });
+}
+
+export function useSetMedicineIntake() {
+  const { user } = useAuth();
+  const invalidate = useInvalidate();
+  return useMutation({
+    mutationFn: async ({ medicine_id, entry_date, status }: { medicine_id: string; entry_date: string; status: MedicineStatus | null }) => {
+      if (status === null) return affected(await supabase.from('medicine_intakes').delete().eq('medicine_id', medicine_id).eq('entry_date', entry_date).select());
+      return unwrap(await supabase.from('medicine_intakes').upsert({ user_id: user!.id, medicine_id, entry_date, status }, { onConflict: 'medicine_id,entry_date' }).select().single());
+    },
+    onSuccess: () => invalidate('medicine-intakes'),
   });
 }
 

@@ -17,6 +17,7 @@ const ActivitySteps = lazy(() => import('./pages/ActivitySteps'));
 const Reports = lazy(() => import('./pages/Reports'));
 const SleepEnergy = lazy(() => import('./pages/SleepEnergy'));
 const WaterIntake = lazy(() => import('./pages/WaterIntake'));
+const MedicineIntake = lazy(() => import('./pages/MedicineIntake'));
 const Goals = lazy(() => import('./pages/Goals'));
 const Settings = lazy(() => import('./pages/Settings'));
 const ProfileHub = lazy(() => import('./pages/ProfileHub'));
@@ -42,6 +43,7 @@ export default function App() {
           <Route path="reports" element={<Reports />} />
           <Route path="sleep" element={<SleepEnergy />} />
           <Route path="water" element={<WaterIntake />} />
+          <Route path="medicines" element={<MedicineIntake />} />
           <Route path="goals" element={<Goals />} />
           <Route path="settings" element={<Settings />} />
           <Route path="profile" element={<ProfileHub />} />
