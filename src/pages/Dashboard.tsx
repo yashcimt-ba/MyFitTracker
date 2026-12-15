@@ -105,7 +105,7 @@ export default function Dashboard() {
               <Tile label="Balance" color={d.balance > 0 ? '#ff453a' : '#30d158'} icon={<Scale className="h-5 w-5" />}
                 value={`${d.balance > 0 ? '+' : ''}${fmtInt(d.balance)}`} unit="kcal"
                 sub={d.balance < 0 ? 'Deficit' : d.balance > 0 ? 'Surplus' : 'Balanced'} />
-              <Tile label="Workouts" color={RING.exercise} icon={<Dumbbell className="h-5 w-5" />} to="/workouts"
+              <Tile label="Workout history" color={RING.exercise} icon={<Dumbbell className="h-5 w-5" />} to="/gym-plan"
                 value={fmtInt(d.workouts.reduce((s, w) => s + w.duration_min, 0))} unit="min"
                 sub={`${fmtInt(d.energy.exerciseLogged)} kcal · ${d.workouts.length} session${d.workouts.length === 1 ? '' : 's'}`} />
               <Tile label="Sleep" color="#bf5af2" icon={<Moon className="h-5 w-5" />} to={`/sleep${dq}`}
@@ -165,7 +165,7 @@ export default function Dashboard() {
             </ul>
           </Card>
 
-          <Card title="Workouts" action={<Link to="/workouts" className="text-sm font-semibold text-brand-500">Log workout</Link>}>
+          <Card title="Workout history" action={<Link to="/gym-plan" className="text-sm font-semibold text-brand-500">Open Gym Plan</Link>}>
             {d.workouts.length === 0 ? <p className="text-sm text-gray-500">No workouts logged for this day.</p> : (
               <ul className="divide-y divide-gray-100">
                 {d.workouts.map((w) => (

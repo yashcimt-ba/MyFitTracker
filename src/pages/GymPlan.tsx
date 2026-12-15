@@ -1,13 +1,12 @@
-import { Fragment, useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, ExternalLink, RotateCcw } from 'lucide-react';
-import { useGymProgress, useGymSchedule, useResetGymDay, useSaveGymDay, useToggleGymSet, GYM_DAYS, GYM_SESSIONS, type GymSession } from '../api/gymPlan';
-import { Badge, Button, Card, PageHeader, QueryState, Segmented } from '../components/ui';
+import { Fragment, useMemo, useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, Check, Copy, Download, ExternalLink, RotateCcw, Upload } from 'lucide-react';
+import { useGymProgress, useGymWeek, useResetGymDay, useSaveGymWeek, useToggleGymSet, GYM_DAYS, GYM_SESSIONS, type GymSession, type GymWeekPlan } from '../api/gymPlan';
+import { Badge, Button, Card, ConfirmDialog, PageHeader, QueryState, Segmented } from '../components/ui';
 import { useToast } from '../hooks/useToast';
 import { shiftDate, todayISO } from '../lib/dates';
-import workoutData from '../data/gymPlan.json';
+import { downloadGymPlanTemplate, parseGymPlanWorkbook } from '../lib/gymPlanWorkbook';
 
-type Exercise = { phase: string; exercise: string; sets: string; reps: string; youtube: string; notes: string };
-const DATA = workoutData as Record<string, Exercise[]>;
+type Exercise = GymWeekPlan['sessions'][string][number];
 type View = 'track' | 'table' | 'plan';
 
 function dateForWeekday(weekday: number, weekOffset: number) {
@@ -35,16 +34,20 @@ export default function GymPlan() {
   const [weekOffset, setWeekOffset] = useState(0);
   const [selectedDay, setSelectedDay] = useState((new Date().getDay() + 6) % 7);
   const [resetArmed, setResetArmed] = useState(false);
-  const schedule = useGymSchedule();
-  const saveDay = useSaveGymDay();
+  const [confirmCopy, setConfirmCopy] = useState(false);
+  const fileInput = useRef<HTMLInputElement>(null);
+  const monday = dateForWeekday(0, weekOffset);
+  const nextMonday = shiftDate(monday, 7);
+  const week = useGymWeek(monday);
+  const nextWeek = useGymWeek(nextMonday);
+  const saveWeek = useSaveGymWeek();
   const toast = useToast();
-  const plan = schedule.data ?? [];
   const date = dateForWeekday(selectedDay, weekOffset);
-  const session = plan[selectedDay] ?? 'Rest';
+  const session = week.data?.plan.schedule[selectedDay] ?? 'Rest';
   const progress = useGymProgress(date);
   const toggle = useToggleGymSet(date);
   const reset = useResetGymDay(date);
-  const rows = session === 'Rest' ? [] : (DATA[session] ?? []);
+  const rows = session === 'Rest' ? [] : (week.data?.plan.sessions[session] ?? []);
   const grouped = useMemo(() => {
     const groups = new Map<string, { row: Exercise; index: number }[]>();
     rows.forEach((row, index) => groups.set(row.phase, [...(groups.get(row.phase) ?? []), { row, index }]));
@@ -53,14 +56,32 @@ export default function GymPlan() {
   const total = rows.reduce((sum, row) => sum + setCount(row.sets), 0);
   const completed = progress.data?.size ?? 0;
   const percent = total ? Math.round(completed / total * 100) : 0;
-  const monday = dateForWeekday(0, weekOffset);
   const sunday = dateForWeekday(6, weekOffset);
   const weekLabel = `${new Date(`${monday}T12:00:00`).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })} – ${new Date(`${sunday}T12:00:00`).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}`;
 
-  async function changeDay(weekday: number, next: string) {
+  async function changeDay(weekday: number, next: string, currentPlan: GymWeekPlan) {
     try {
-      await saveDay.mutateAsync({ weekday, session_name: next as GymSession });
+      const updated: GymWeekPlan = { ...currentPlan, schedule: [...currentPlan.schedule] };
+      updated.schedule[weekday] = next as GymSession;
+      await saveWeek.mutateAsync({ week_start: monday, plan: updated });
       toast.success(`${GYM_DAYS[weekday]} updated to ${next}`);
+    } catch (error) { toast.error(error); }
+  }
+
+  async function importWorkbook(file: File) {
+    try {
+      const imported = parseGymPlanWorkbook(await file.arrayBuffer());
+      await saveWeek.mutateAsync({ week_start: monday, plan: imported });
+      toast.success(`Gym plan imported for the week of ${monday}`);
+    } catch (error) { toast.error(error); }
+    finally { if (fileInput.current) fileInput.current.value = ''; }
+  }
+
+  async function repeatNextWeek(plan: GymWeekPlan) {
+    try {
+      await saveWeek.mutateAsync({ week_start: nextMonday, plan });
+      setConfirmCopy(false);
+      toast.success(`Plan copied to the week of ${nextMonday}`);
     } catch (error) { toast.error(error); }
   }
 
@@ -77,19 +98,28 @@ export default function GymPlan() {
         <Segmented label="Gym plan view" value={view} onChange={(v) => setView(v as View)} options={[{ value: 'track', label: 'Track' }, { value: 'table', label: 'Table' }, { value: 'plan', label: 'Weekly Plan' }]} />
       </div>
 
-      <QueryState query={schedule}>
-        {(currentPlan) => view === 'plan' ? (
+      <input ref={fileInput} type="file" accept=".xlsx,.xls" className="hidden" aria-label="Import weekly gym plan"
+        onChange={(e) => { const file = e.target.files?.[0]; if (file && week.data) void importWorkbook(file); }} />
+      <QueryState query={week}>
+        {(weekRecord) => view === 'plan' ? (
           <div className="max-w-2xl">
-            <Card title="Weekly schedule" subtitle="Choose a session for each day. Your schedule syncs with your account.">
+            <Card title="Weekly schedule" subtitle={`${weekLabel} · This plan is saved for this week. Use Repeat next week to carry it forward.`}>
               <div className="space-y-2">
                 {GYM_DAYS.map((day, i) => <div key={day} className="grid grid-cols-[100px_minmax(0,1fr)] items-center gap-3 rounded-xl bg-surface-2 px-3 py-2">
                   <span className="text-sm font-semibold">{day}</span>
-                  <select aria-label={`${day} workout`} className="input" value={currentPlan[i]} disabled={saveDay.isPending} onChange={(e) => void changeDay(i, e.target.value)}>
+                  <select aria-label={`${day} workout`} className="input" value={weekRecord.plan.schedule[i]} disabled={saveWeek.isPending} onChange={(e) => void changeDay(i, e.target.value, weekRecord.plan)}>
                     {[...GYM_SESSIONS, 'Rest'].map((name) => <option key={name} value={name}>{name}</option>)}
                   </select>
                 </div>)}
               </div>
             </Card>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <Button variant="secondary" onClick={() => downloadGymPlanTemplate(weekRecord.plan)}><Download className="h-4 w-4" />Export Excel template</Button>
+              <Button variant="secondary" onClick={() => fileInput.current?.click()} disabled={saveWeek.isPending}><Upload className="h-4 w-4" />Import Excel plan</Button>
+              <Button variant="secondary" onClick={() => nextWeek.data?.customized ? setConfirmCopy(true) : void repeatNextWeek(weekRecord.plan)}
+                disabled={saveWeek.isPending || nextWeek.isPending}><Copy className="h-4 w-4" />{nextWeek.data?.customized ? 'Replace next week with this plan' : 'Repeat next week'}</Button>
+            </div>
+            <p className="mt-2 text-xs text-gray-500">Imports replace the selected week’s schedule and workout sheets. Other weeks and completed set history stay as they are.</p>
           </div>
         ) : (
           <>
@@ -102,7 +132,7 @@ export default function GymPlan() {
                   className={`min-w-0 rounded-xl px-1.5 py-2.5 text-center transition-colors sm:px-3 ${active ? 'bg-brand-500 text-black' : 'bg-surface text-gray-600 hover:bg-surface-2'}`}>
                   <span className="block text-xs font-semibold sm:text-sm">{day.slice(0, 3)}</span>
                   <span className="mt-0.5 block text-[10px] opacity-75">{new Date(`${d}T12:00:00`).getDate()}</span>
-                  <span className="mt-1 block truncate text-[9px] opacity-75 sm:text-[10px]">{currentPlan[i] === 'Full Body Machine' ? 'Full Body' : currentPlan[i] === 'Cardio + Core' ? 'Cardio' : currentPlan[i]}</span>
+                  <span className="mt-1 block truncate text-[9px] opacity-75 sm:text-[10px]">{weekRecord.plan.schedule[i] === 'Full Body Machine' ? 'Full Body' : weekRecord.plan.schedule[i] === 'Cardio + Core' ? 'Cardio' : weekRecord.plan.schedule[i]}</span>
                   {dailyCount > 0 && <span className="mt-1 block text-[9px] font-bold">{dailyCount} ✓</span>}
                 </button>;
               })}
@@ -150,6 +180,10 @@ export default function GymPlan() {
           </>
         )}
       </QueryState>
+      <ConfirmDialog open={confirmCopy} title="Replace next week's plan?"
+        message={`The week beginning ${nextMonday} already has a saved plan. Replace it with the plan from ${monday}?`}
+        confirmLabel="Replace plan" tone="primary" loading={saveWeek.isPending} onClose={() => setConfirmCopy(false)}
+        onConfirm={() => { if (week.data) void repeatNextWeek(week.data.plan); }} />
     </>
   );
 }

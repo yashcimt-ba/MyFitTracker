@@ -1,4 +1,4 @@
-import { BookOpen, ChevronRight, Droplet, FileSpreadsheet, ListChecks, LogOut, Moon, Settings, Target } from 'lucide-react';
+import { BookOpen, ChevronRight, Droplet, FileSpreadsheet, LogOut, Moon, Settings, Target } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useProfile } from '../api/queries';
 import { Badge } from '../components/ui';
@@ -14,7 +14,6 @@ const GROUPS = [
   [
     { to: '/foods', label: 'Food Library', desc: 'Search & custom foods', icon: BookOpen, color: '#ff9f0a' },
     { to: '/import', label: 'Excel Import', desc: 'Bulk-add foods', icon: FileSpreadsheet, color: '#30d158' },
-    { to: '/workout-master', label: 'Workout Master', desc: 'Exercises by category', icon: ListChecks, color: '#0a84ff' },
   ],
   [
     { to: '/settings', label: 'Settings', desc: 'Profile, photo, export, users', icon: Settings, color: '#8e8e93' },

@@ -3,6 +3,7 @@ import { Button, PasswordInput, TextInput } from '../components/ui';
 import { useAuth } from '../hooks/useAuth';
 import { errorMessage } from '../lib/format';
 import { supabase } from '../lib/supabase';
+import SiteFooter from '../components/SiteFooter';
 
 type Mode = 'signin' | 'signup' | 'forgot' | 'reset';
 
@@ -58,7 +59,8 @@ export default function AuthPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[radial-gradient(120%_60%_at_50%_0%,#1f3310_0%,#000_60%)] px-4 py-10 pt-safe">
+    <div className="flex min-h-screen flex-col bg-[radial-gradient(120%_60%_at_50%_0%,#1f3310_0%,#000_60%)] px-4 pt-safe">
+      <div className="my-auto flex w-full justify-center py-10">
       <div className="w-full max-w-sm">
         <div className="mb-8 text-center">
           <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-500 text-black shadow-[0_0_40px_rgba(146,232,42,0.35)]">
@@ -99,6 +101,8 @@ export default function AuthPage() {
           )}
         </form>
       </div>
+      </div>
+      <SiteFooter />
     </div>
   );
 }

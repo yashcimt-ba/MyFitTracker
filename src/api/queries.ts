@@ -54,6 +54,7 @@ export function useProfile() {
     queryKey: qk.profile,
     enabled: !!user,
     queryFn: async () => num(unwrap(await supabase.from('profiles').select('*').eq('id', user!.id).single()) as Profile, PROFILE_NUMS),
+    refetchInterval: 10_000,
   });
 }
 
@@ -90,7 +91,19 @@ export function useUsers(enabled: boolean) {
   return useQuery({
     queryKey: qk.users,
     enabled,
-    queryFn: async () => unwrap(await supabase.from('profiles').select('id, full_name, role, created_at').order('created_at')) as Pick<Profile, 'id' | 'full_name' | 'role' | 'created_at'>[],
+    queryFn: async () => unwrap(await supabase.from('profiles').select('id, full_name, role, is_blocked, created_at').order('created_at')) as Pick<Profile, 'id' | 'full_name' | 'role' | 'is_blocked' | 'created_at'>[],
+  });
+}
+
+export function useSetUserBlocked() {
+  const invalidate = useInvalidate();
+  return useMutation({
+    mutationFn: async ({ id, blocked }: { id: string; blocked: boolean }) => {
+      const { data, error } = await supabase.functions.invoke('admin-user-access', { body: { user_id: id, blocked } });
+      if (error) throw error;
+      return data as { ok: boolean; blocked: boolean };
+    },
+    onSuccess: () => invalidate('users', 'profile'),
   });
 }
 
