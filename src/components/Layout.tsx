@@ -14,6 +14,7 @@ const WEB_NAV = [
   { to: '/foods', label: 'Food Library', icon: BookOpen },
   { to: '/import', label: 'Excel Import', icon: FileSpreadsheet },
   { to: '/workouts', label: 'Workout Logs', icon: Dumbbell },
+  { to: '/gym-plan', label: 'Gym Plan', icon: ListChecks },
   { to: '/workout-master', label: 'Workout Master', icon: ListChecks, admin: true },
   { to: '/activity', label: 'Activity & Steps', icon: Footprints },
   { to: '/reports', label: 'Reports', icon: BarChart3 },
@@ -27,7 +28,7 @@ const WEB_NAV = [
 const MOBILE_NAV = [
   { to: '/', label: 'Summary', icon: Home, match: ['/'] },
   { to: '/diary', label: 'Food', icon: Apple, match: ['/diary', '/foods', '/import'] },
-  { to: '/activity', label: 'Activity', icon: Activity, match: ['/activity', '/workouts', '/sleep', '/water', '/medicines'] },
+  { to: '/activity', label: 'Activity', icon: Activity, match: ['/activity', '/workouts', '/gym-plan', '/sleep', '/water', '/medicines'] },
   { to: '/reports', label: 'Trends', icon: BarChart3, match: ['/reports'] },
   { to: '/profile', label: 'Profile', icon: User, match: ['/profile', '/goals', '/settings', '/workout-master'] },
 ];
@@ -35,7 +36,7 @@ const MOBILE_NAV = [
 /** Secondary tabs shown on mobile within the Food and Activity sections. */
 const SECTION_TABS: Record<string, { to: string; label: string }[]> = {
   food: [{ to: '/diary', label: 'Diary' }, { to: '/foods', label: 'Library' }, { to: '/import', label: 'Import' }],
-  activity: [{ to: '/activity', label: 'Steps' }, { to: '/workouts', label: 'Workouts' }, { to: '/sleep', label: 'Sleep' }, { to: '/water', label: 'Water' }, { to: '/medicines', label: 'Meds' }],
+  activity: [{ to: '/activity', label: 'Steps' }, { to: '/workouts', label: 'Logs' }, { to: '/gym-plan', label: 'Gym Plan' }, { to: '/sleep', label: 'Sleep' }, { to: '/water', label: 'Water' }, { to: '/medicines', label: 'Meds' }],
 };
 
 function Logo() {
@@ -54,7 +55,7 @@ export default function Layout() {
   const { signOut, user } = useAuth();
   const profile = useProfile();
   const isAdmin = profile.data?.role === 'admin';
-  const section = ['/diary', '/foods', '/import'].includes(pathname) ? 'food' : ['/activity', '/workouts', '/sleep', '/water', '/medicines'].includes(pathname) ? 'activity' : null;
+  const section = ['/diary', '/foods', '/import'].includes(pathname) ? 'food' : ['/activity', '/workouts', '/gym-plan', '/sleep', '/water', '/medicines'].includes(pathname) ? 'activity' : null;
   const scrolled = useScrolled();
 
   // iOS-style: each screen starts at the top when you switch tabs

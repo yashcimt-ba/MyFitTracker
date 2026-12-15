@@ -1,0 +1,650 @@
+{
+  "Upper Body": [
+    {
+      "phase": "WARM-UP",
+      "exercise": "Dowel Pass Through",
+      "sets": "2",
+      "reps": "15",
+      "youtube": "https://www.youtube.com/watch?v=gTdAO2eCPGE",
+      "notes": ""
+    },
+    {
+      "phase": "WARM-UP",
+      "exercise": "Incline Push-Ups",
+      "sets": "2",
+      "reps": "15",
+      "youtube": "https://www.youtube.com/watch?v=hug4LxsU0ic",
+      "notes": ""
+    },
+    {
+      "phase": "WARM-UP",
+      "exercise": "Machine Chest Press — Light Weight",
+      "sets": "2",
+      "reps": "15",
+      "youtube": "https://www.youtube.com/watch?v=lRo9zZ7EwpM",
+      "notes": ""
+    },
+    {
+      "phase": "WARM-UP",
+      "exercise": "Cable Rows — Light Weight",
+      "sets": "2",
+      "reps": "15",
+      "youtube": "https://www.youtube.com/watch?v=xQNrFHEMhI4",
+      "notes": ""
+    },
+    {
+      "phase": "MAIN WORKOUT",
+      "exercise": "Yash",
+      "sets": "4",
+      "reps": "8, 7, 7, 6",
+      "youtube": "https://www.youtube.com/watch?v=z1Oao5-R-k4",
+      "notes": ""
+    },
+    {
+      "phase": "MAIN WORKOUT",
+      "exercise": "Incline Bench Dumbbell Rows",
+      "sets": "4",
+      "reps": "10, 8, 8, 6",
+      "youtube": "https://www.youtube.com/watch?v=0R9ZQd3aM6s",
+      "notes": ""
+    },
+    {
+      "phase": "MAIN WORKOUT",
+      "exercise": "Yash2",
+      "sets": "4",
+      "reps": "8, 7, 7, 6",
+      "youtube": "https://www.youtube.com/watch?v=ykJmrZ5v0Oo",
+      "notes": ""
+    },
+    {
+      "phase": "MAIN WORKOUT",
+      "exercise": "Seated Cable Rows",
+      "sets": "4",
+      "reps": "10, 8, 8, 6",
+      "youtube": "https://www.youtube.com/watch?v=xQNrFHEMhI4",
+      "notes": ""
+    },
+    {
+      "phase": "MAIN WORKOUT",
+      "exercise": "Floor Dumbbell Press",
+      "sets": "3",
+      "reps": "10",
+      "youtube": "https://www.youtube.com/watch?v=bcCpcDq5XUQ",
+      "notes": ""
+    },
+    {
+      "phase": "MAIN WORKOUT",
+      "exercise": "Yash3",
+      "sets": "3",
+      "reps": "10",
+      "youtube": "https://www.youtube.com/watch?v=CAwf7n6Luuc",
+      "notes": ""
+    },
+    {
+      "phase": "COOL-DOWN",
+      "exercise": "Doorway Chest Stretch",
+      "sets": "",
+      "reps": "30 sec",
+      "youtube": "https://www.youtube.com/watch?v=D-PvilSwdsA",
+      "notes": ""
+    },
+    {
+      "phase": "COOL-DOWN",
+      "exercise": "Cross-Body Shoulder Stretch",
+      "sets": "",
+      "reps": "30 sec each side",
+      "youtube": "https://www.youtube.com/watch?v=dG9g5y-4m_Y",
+      "notes": ""
+    },
+    {
+      "phase": "COOL-DOWN",
+      "exercise": "Overhead Triceps Stretch",
+      "sets": "",
+      "reps": "30 sec each side",
+      "youtube": "https://www.youtube.com/watch?v=Xouh3wFMdBk",
+      "notes": ""
+    },
+    {
+      "phase": "COOL-DOWN",
+      "exercise": "Lat Stretch",
+      "sets": "",
+      "reps": "30 sec each side",
+      "youtube": "https://www.youtube.com/watch?v=SpKWhgdBoro",
+      "notes": ""
+    },
+    {
+      "phase": "COOL-DOWN",
+      "exercise": "Upper-Back Stretch",
+      "sets": "",
+      "reps": "30 sec",
+      "youtube": "https://www.youtube.com/watch?v=SpKWhgdBoro",
+      "notes": ""
+    },
+    {
+      "phase": "COOL-DOWN",
+      "exercise": "Biceps Wall Stretch",
+      "sets": "",
+      "reps": "30 sec each side",
+      "youtube": "https://www.youtube.com/watch?v=SpKWhgdBoro",
+      "notes": ""
+    },
+    {
+      "phase": "COOL-DOWN",
+      "exercise": "Deep Breathing",
+      "sets": "",
+      "reps": "5 slow breaths",
+      "youtube": "https://www.youtube.com/watch?v=Wemm-i6XHr8",
+      "notes": ""
+    }
+  ],
+  "Lower Body": [
+    {
+      "phase": "WARM-UP",
+      "exercise": "Leg Swings",
+      "sets": "2",
+      "reps": "15 each leg",
+      "youtube": "https://www.youtube.com/watch?v=difYoBtZi2s",
+      "notes": ""
+    },
+    {
+      "phase": "WARM-UP",
+      "exercise": "Toe Walks",
+      "sets": "2",
+      "reps": "30 sec",
+      "youtube": "https://www.youtube.com/watch?v=c_I-ui3PCrc",
+      "notes": ""
+    },
+    {
+      "phase": "WARM-UP",
+      "exercise": "Bodyweight Deep Squats",
+      "sets": "2",
+      "reps": "10",
+      "youtube": "https://www.youtube.com/watch?v=hd1KoQmDEZU",
+      "notes": ""
+    },
+    {
+      "phase": "WARM-UP",
+      "exercise": "Leg Press — Light Weight",
+      "sets": "2",
+      "reps": "15",
+      "youtube": "https://www.youtube.com/watch?v=IZxyjW7MPJQ",
+      "notes": ""
+    },
+    {
+      "phase": "MAIN WORKOUT",
+      "exercise": "Smith Machine Barbell Back Squat",
+      "sets": "4",
+      "reps": "8, 7, 7, 6",
+      "youtube": "https://www.youtube.com/watch?v=zSVi51Jp3el",
+      "notes": ""
+    },
+    {
+      "phase": "MAIN WORKOUT",
+      "exercise": "Trap Bar Deadlift",
+      "sets": "4",
+      "reps": "8, 7, 7, 6",
+      "youtube": "https://www.youtube.com/watch?v=p-sA3PG1kGY",
+      "notes": ""
+    },
+    {
+      "phase": "MAIN WORKOUT",
+      "exercise": "Leg Press",
+      "sets": "3",
+      "reps": "10",
+      "youtube": "https://www.youtube.com/watch?v=IZxyjW7MPJQ",
+      "notes": ""
+    },
+    {
+      "phase": "MAIN WORKOUT",
+      "exercise": "Dumbbell Sumo Squats",
+      "sets": "3",
+      "reps": "10",
+      "youtube": "https://www.youtube.com/watch?v=YYpq4fkl308",
+      "notes": ""
+    },
+    {
+      "phase": "MAIN WORKOUT",
+      "exercise": "Yash 3",
+      "sets": "3",
+      "reps": "15",
+      "youtube": "https://www.youtube.com/watch?v=gwLzBJYoWlI",
+      "notes": ""
+    },
+    {
+      "phase": "MAIN WORKOUT",
+      "exercise": "Dumbbell Farmer's Walk",
+      "sets": "3",
+      "reps": "30 sec",
+      "youtube": "https://www.youtube.com/watch?v=NH7Xv-7NQNQ",
+      "notes": ""
+    },
+    {
+      "phase": "COOL-DOWN",
+      "exercise": "Standing Quadriceps Stretch",
+      "sets": "",
+      "reps": "30 sec each leg",
+      "youtube": "https://www.youtube.com/watch?v=Td-9CSgSFhs",
+      "notes": ""
+    },
+    {
+      "phase": "COOL-DOWN",
+      "exercise": "Standing Hamstring Stretch",
+      "sets": "",
+      "reps": "30 sec each leg",
+      "youtube": "https://www.youtube.com/watch?v=oRdXgERlSag",
+      "notes": ""
+    },
+    {
+      "phase": "COOL-DOWN",
+      "exercise": "Standing Calf Stretch",
+      "sets": "",
+      "reps": "30 sec each leg",
+      "youtube": "https://www.youtube.com/watch?v=XibsfBav_04",
+      "notes": ""
+    },
+    {
+      "phase": "COOL-DOWN",
+      "exercise": "Hip Flexor Stretch",
+      "sets": "",
+      "reps": "30 sec each side",
+      "youtube": "https://www.youtube.com/watch?v=rrnKzcTems4",
+      "notes": ""
+    },
+    {
+      "phase": "COOL-DOWN",
+      "exercise": "Figure-4 Glute Stretch",
+      "sets": "",
+      "reps": "30 sec each side",
+      "youtube": "https://www.youtube.com/watch?v=2VE_NLcNMvQ",
+      "notes": ""
+    },
+    {
+      "phase": "COOL-DOWN",
+      "exercise": "Adductor/Groin Stretch",
+      "sets": "",
+      "reps": "30 sec each side",
+      "youtube": "https://www.youtube.com/watch?v=2VE_NLcNMvQ",
+      "notes": ""
+    },
+    {
+      "phase": "COOL-DOWN",
+      "exercise": "Deep Breathing",
+      "sets": "",
+      "reps": "5 slow breaths",
+      "youtube": "https://www.youtube.com/watch?v=Wemm-i6XHr8",
+      "notes": ""
+    }
+  ],
+  "Full Body Machine": [
+    {
+      "phase": "WARM-UP",
+      "exercise": "Treadmill Walk",
+      "sets": "",
+      "reps": "5 min",
+      "youtube": "https://www.youtube.com/watch?v=4FkTYadF65w",
+      "notes": ""
+    },
+    {
+      "phase": "WARM-UP",
+      "exercise": "Arm Circles + Shoulder Rolls",
+      "sets": "",
+      "reps": "15 each",
+      "youtube": "https://www.youtube.com/watch?v=A5wK2hWC5Ss",
+      "notes": ""
+    },
+    {
+      "phase": "WARM-UP",
+      "exercise": "Bodyweight Squats",
+      "sets": "",
+      "reps": "15",
+      "youtube": "https://www.youtube.com/watch?v=hd1KoQmDEZU",
+      "notes": ""
+    },
+    {
+      "phase": "WARM-UP",
+      "exercise": "Alternate Floor Swipes",
+      "sets": "",
+      "reps": "15 each side",
+      "youtube": "https://www.youtube.com/watch?v=gpzu59jSZW8",
+      "notes": ""
+    },
+    {
+      "phase": "WARM-UP",
+      "exercise": "Band/Cable Shoulder Pull-Aparts",
+      "sets": "",
+      "reps": "15",
+      "youtube": "https://www.youtube.com/watch?v=Eaj_NG5_hIo",
+      "notes": ""
+    },
+    {
+      "phase": "MAIN WORKOUT",
+      "exercise": "Machine Chest Press",
+      "sets": "3",
+      "reps": "12",
+      "youtube": "https://www.youtube.com/watch?v=lRo9zZ7EwpM",
+      "notes": ""
+    },
+    {
+      "phase": "MAIN WORKOUT",
+      "exercise": "Lat Pulldown",
+      "sets": "3",
+      "reps": "12",
+      "youtube": "https://www.youtube.com/watch?v=CAwf7n6Luuc",
+      "notes": ""
+    },
+    {
+      "phase": "MAIN WORKOUT",
+      "exercise": "Leg Press",
+      "sets": "3",
+      "reps": "12",
+      "youtube": "https://www.youtube.com/watch?v=IZxyjW7MPJQ",
+      "notes": ""
+    },
+    {
+      "phase": "MAIN WORKOUT",
+      "exercise": "Seated Single-Arm Cable Row",
+      "sets": "3",
+      "reps": "12 each side",
+      "youtube": "https://www.youtube.com/watch?v=xQNrFHEMhI4",
+      "notes": ""
+    },
+    {
+      "phase": "MAIN WORKOUT",
+      "exercise": "Yash4",
+      "sets": "3",
+      "reps": "12",
+      "youtube": "https://www.youtube.com/watch?v=_2Kd0d-JEUM",
+      "notes": ""
+    },
+    {
+      "phase": "MAIN WORKOUT",
+      "exercise": "Single-Leg Leg Extension",
+      "sets": "3",
+      "reps": "12 each leg",
+      "youtube": "https://www.youtube.com/watch?v=YyvSfVjQeL0",
+      "notes": ""
+    },
+    {
+      "phase": "MAIN WORKOUT",
+      "exercise": "Machine Shoulder Press",
+      "sets": "3",
+      "reps": "12",
+      "youtube": "https://www.youtube.com/watch?v=Gkk-6q7Rq-s",
+      "notes": ""
+    },
+    {
+      "phase": "MAIN WORKOUT",
+      "exercise": "Supported Step-Up",
+      "sets": "3",
+      "reps": "10 each leg",
+      "youtube": "https://www.youtube.com/watch?v=hgkk12L_Umk",
+      "notes": ""
+    },
+    {
+      "phase": "MAIN WORKOUT",
+      "exercise": "Single-Leg Supported Dumbbell Calf Raise",
+      "sets": "3",
+      "reps": "12 each leg",
+      "youtube": "https://www.youtube.com/watch?v=svNswI9wudk",
+      "notes": ""
+    },
+    {
+      "phase": "COOL-DOWN",
+      "exercise": "Quadriceps Stretch",
+      "sets": "",
+      "reps": "30 sec each leg",
+      "youtube": "https://www.youtube.com/watch?v=Td-9CSgSFhs",
+      "notes": ""
+    },
+    {
+      "phase": "COOL-DOWN",
+      "exercise": "Hamstring Stretch",
+      "sets": "",
+      "reps": "30 sec each leg",
+      "youtube": "https://www.youtube.com/watch?v=oRdXgERlSag",
+      "notes": ""
+    },
+    {
+      "phase": "COOL-DOWN",
+      "exercise": "Calf Stretch",
+      "sets": "",
+      "reps": "30 sec each leg",
+      "youtube": "https://www.youtube.com/watch?v=XibsfBav_04",
+      "notes": ""
+    },
+    {
+      "phase": "COOL-DOWN",
+      "exercise": "Chest Stretch",
+      "sets": "",
+      "reps": "30 sec",
+      "youtube": "https://www.youtube.com/watch?v=SpKWhgdBoro",
+      "notes": ""
+    },
+    {
+      "phase": "COOL-DOWN",
+      "exercise": "Lat Stretch",
+      "sets": "",
+      "reps": "30 sec each side",
+      "youtube": "https://www.youtube.com/watch?v=SpKWhgdBoro",
+      "notes": ""
+    },
+    {
+      "phase": "COOL-DOWN",
+      "exercise": "Hip Flexor Stretch",
+      "sets": "",
+      "reps": "30 sec each side",
+      "youtube": "https://www.youtube.com/watch?v=rrnKzcTems4",
+      "notes": ""
+    },
+    {
+      "phase": "COOL-DOWN",
+      "exercise": "Deep Breathing",
+      "sets": "",
+      "reps": "5 slow breaths",
+      "youtube": "https://www.youtube.com/watch?v=Wemm-i6XHr8",
+      "notes": ""
+    }
+  ],
+  "Cardio + Core": [
+    {
+      "phase": "WARM-UP",
+      "exercise": "Marching in Place",
+      "sets": "",
+      "reps": "60 sec",
+      "youtube": "https://www.youtube.com/watch?v=hd1KoQmDEZU",
+      "notes": ""
+    },
+    {
+      "phase": "WARM-UP",
+      "exercise": "Arm Circles + Shoulder Rolls",
+      "sets": "",
+      "reps": "15 each",
+      "youtube": "https://www.youtube.com/watch?v=A5wK2hWC5Ss",
+      "notes": ""
+    },
+    {
+      "phase": "WARM-UP",
+      "exercise": "Bodyweight Squats",
+      "sets": "",
+      "reps": "15",
+      "youtube": "https://www.youtube.com/watch?v=hd1KoQmDEZU",
+      "notes": ""
+    },
+    {
+      "phase": "WARM-UP",
+      "exercise": "Alternate Floor Swipes",
+      "sets": "",
+      "reps": "15 each side",
+      "youtube": "https://www.youtube.com/watch?v=gpzu59jSZW8",
+      "notes": ""
+    },
+    {
+      "phase": "CARDIO",
+      "exercise": "Elliptical — Medium Pace",
+      "sets": "",
+      "reps": "15 min",
+      "youtube": "https://www.youtube.com/watch?v=xpfJKIvDZMg",
+      "notes": ""
+    },
+    {
+      "phase": "CARDIO",
+      "exercise": "Cycling — Medium Pace",
+      "sets": "",
+      "reps": "5 min",
+      "youtube": "https://www.youtube.com/watch?v=xpfJKIvDZMg",
+      "notes": ""
+    },
+    {
+      "phase": "CIRCUIT 1 — FULL BODY",
+      "exercise": "Bodyweight Squats",
+      "sets": "3 sets of circuit 1",
+      "reps": "15",
+      "youtube": "https://www.youtube.com/watch?v=hd1KoQmDEZU",
+      "notes": ""
+    },
+    {
+      "phase": "CIRCUIT 1 — FULL BODY",
+      "exercise": "Alternate Toe Touches",
+      "sets": "",
+      "reps": "15 each side",
+      "youtube": "https://www.youtube.com/watch?v=dG9g5y-4m_Y",
+      "notes": ""
+    },
+    {
+      "phase": "CIRCUIT 1 — FULL BODY",
+      "exercise": "Yash 5",
+      "sets": "",
+      "reps": "10–12",
+      "youtube": "https://www.youtube.com/watch?v=svNswI9wudk",
+      "notes": ""
+    },
+    {
+      "phase": "CIRCUIT 1 — FULL BODY",
+      "exercise": "Standing Knee-to-Elbow",
+      "sets": "",
+      "reps": "12 each side",
+      "youtube": "https://www.youtube.com/watch?v=XaNwPa0WMA8",
+      "notes": ""
+    },
+    {
+      "phase": "CIRCUIT 1 — FULL BODY",
+      "exercise": "Slow Mountain Climbers",
+      "sets": "",
+      "reps": "10 each side",
+      "youtube": "https://www.youtube.com/watch?v=-OfN6aruuGo",
+      "notes": ""
+    },
+    {
+      "phase": "CIRCUIT 2 — CORE",
+      "exercise": "Dead Bug",
+      "sets": "3 sets of circuit 2",
+      "reps": "10 each side",
+      "youtube": "https://www.youtube.com/watch?v=g_BYB0R-4Ws",
+      "notes": ""
+    },
+    {
+      "phase": "CIRCUIT 2 — CORE",
+      "exercise": "Cable Pallof Press",
+      "sets": "",
+      "reps": "12 each side",
+      "youtube": "https://www.youtube.com/watch?v=5aZ0IhJS8O8",
+      "notes": ""
+    },
+    {
+      "phase": "CIRCUIT 2 — CORE",
+      "exercise": "Dumbbell Russian Twist",
+      "sets": "",
+      "reps": "12 each side",
+      "youtube": "https://www.youtube.com/watch?v=-9rYdRIGRBc",
+      "notes": ""
+    },
+    {
+      "phase": "CIRCUIT 2 — CORE",
+      "exercise": "Dumbbell Dead Bug — Hand Movement Only",
+      "sets": "",
+      "reps": "10 each side",
+      "youtube": "https://www.youtube.com/watch?v=g_BYB0R-4Ws",
+      "notes": ""
+    },
+    {
+      "phase": "CIRCUIT 2 — CORE",
+      "exercise": "Plank",
+      "sets": "",
+      "reps": "30–40 sec",
+      "youtube": "https://www.youtube.com/watch?v=dG9g5y-4m_Y",
+      "notes": ""
+    },
+    {
+      "phase": "COOL-DOWN",
+      "exercise": "Standing Quadriceps Stretch",
+      "sets": "",
+      "reps": "30 sec each leg",
+      "youtube": "https://www.youtube.com/watch?v=Td-9CSgSFhs",
+      "notes": ""
+    },
+    {
+      "phase": "COOL-DOWN",
+      "exercise": "Standing Hamstring Stretch",
+      "sets": "",
+      "reps": "30 sec each leg",
+      "youtube": "https://www.youtube.com/watch?v=oRdXgERlSag",
+      "notes": ""
+    },
+    {
+      "phase": "COOL-DOWN",
+      "exercise": "Standing Calf Stretch",
+      "sets": "",
+      "reps": "30 sec each leg",
+      "youtube": "https://www.youtube.com/watch?v=XibsfBav_04",
+      "notes": ""
+    },
+    {
+      "phase": "COOL-DOWN",
+      "exercise": "Hip Flexor Stretch",
+      "sets": "",
+      "reps": "30 sec each side",
+      "youtube": "https://www.youtube.com/watch?v=rrnKzcTems4",
+      "notes": ""
+    },
+    {
+      "phase": "COOL-DOWN",
+      "exercise": "Figure-4 Glute Stretch",
+      "sets": "",
+      "reps": "30 sec each side",
+      "youtube": "https://www.youtube.com/watch?v=2VE_NLcNMvQ",
+      "notes": ""
+    },
+    {
+      "phase": "COOL-DOWN",
+      "exercise": "Chest Stretch",
+      "sets": "",
+      "reps": "30 sec",
+      "youtube": "https://www.youtube.com/watch?v=SpKWhgdBoro",
+      "notes": ""
+    },
+    {
+      "phase": "COOL-DOWN",
+      "exercise": "Lat Stretch",
+      "sets": "",
+      "reps": "30 sec each side",
+      "youtube": "https://www.youtube.com/watch?v=SpKWhgdBoro",
+      "notes": ""
+    },
+    {
+      "phase": "COOL-DOWN",
+      "exercise": "Standing Side Stretch",
+      "sets": "",
+      "reps": "30 sec each side",
+      "youtube": "",
+      "notes": ""
+    },
+    {
+      "phase": "COOL-DOWN",
+      "exercise": "Deep Breathing",
+      "sets": "",
+      "reps": "5 slow breaths",
+      "youtube": "https://www.youtube.com/watch?v=Wemm-i6XHr8",
+      "notes": ""
+    }
+  ]
+}
