@@ -14,6 +14,7 @@ export interface Profile {
   full_name: string | null;
   avatar_path: string | null;
   role: Role;
+  is_blocked: boolean;
   sex: Sex | null;
   birth_year: number | null;
   height_cm: number | null;

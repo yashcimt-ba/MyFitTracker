@@ -1,6 +1,9 @@
+import SiteFooter from '../components/SiteFooter';
+
 export default function SetupRequired() {
   return (
-    <div className="flex min-h-screen items-center justify-center px-4">
+    <div className="flex min-h-screen flex-col px-4">
+      <div className="my-auto flex w-full justify-center py-6">
       <div className="card max-w-lg space-y-4 p-6">
         <h1 className="text-xl font-semibold">Connect MyFit Tracker to Supabase</h1>
         <p className="text-sm text-gray-600">
@@ -14,6 +17,8 @@ export default function SetupRequired() {
           <li>Restart the dev server (or redeploy with the variables set).</li>
         </ol>
       </div>
+      </div>
+      <SiteFooter />
     </div>
   );
 }

@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
-import { Camera, Download, LogOut, ShieldCheck, User } from 'lucide-react';
+import { Ban, Camera, CheckCircle2, Download, LogOut, ShieldCheck, User } from 'lucide-react';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { useProfile, useSetRole, useUpdateProfile, useUsers } from '../api/queries';
+import { useProfile, useSetRole, useSetUserBlocked, useUpdateProfile, useUsers } from '../api/queries';
 import { Badge, Button, Card, PageHeader, QueryState, SelectInput, Spinner, TextInput } from '../components/ui';
 import { useAuth } from '../hooks/useAuth';
 import { useToast } from '../hooks/useToast';
@@ -173,20 +173,33 @@ function ExportCard({ profile }: { profile: Profile }) {
 function AdminUsers({ selfId }: { selfId: string }) {
   const users = useUsers(true);
   const setRole = useSetRole();
+  const setBlocked = useSetUserBlocked();
   const toast = useToast();
   return (
-    <Card title={<span className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-brand-600" />Admin · Users</span>} subtitle="Admins manage the shared food library and workout master">
+    <Card title={<span className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-brand-600" />Admin · Users</span>} subtitle="Manage user roles and block or restore account access">
       {users.isPending ? <Spinner /> : (
         <ul className="divide-y divide-gray-100 text-sm">
           {users.data?.map((u) => (
-            <li key={u.id} className="flex items-center justify-between gap-2 py-2">
-              <span>{u.full_name || 'Unnamed user'} {u.id === selfId && <Badge>You</Badge>}</span>
-              <select className="input w-28 py-1.5 text-xs" aria-label={`Role for ${u.full_name || 'user'}`} value={u.role} disabled={setRole.isPending}
+            <li key={u.id} className="flex flex-wrap items-center gap-3 py-3">
+              <div className="min-w-0 flex-1">
+                <p className="truncate font-medium">{u.full_name || 'Unnamed user'} {u.id === selfId && <Badge>You</Badge>} {u.is_blocked && <Badge tone="red">Blocked</Badge>}</p>
+                <p className="text-xs text-gray-500" title={u.id}>ID {u.id.slice(0, 8)} · {u.role}</p>
+              </div>
+              <select className="input w-28 py-1.5 text-xs" aria-label={`Role for ${u.full_name || 'user'}`} value={u.role} disabled={setRole.isPending || u.id === selfId}
                 onChange={async (e) => {
                   try { await setRole.mutateAsync({ id: u.id, role: e.target.value as Profile['role'] }); toast.success('Role updated'); } catch (err) { toast.error(err); }
                 }}>
                 <option value="user">User</option><option value="admin">Admin</option>
               </select>
+              <Button size="sm" variant={u.is_blocked ? 'secondary' : 'danger'} disabled={u.id === selfId || (u.role === 'admin' && !u.is_blocked) || setBlocked.isPending}
+                onClick={async () => {
+                  try {
+                    await setBlocked.mutateAsync({ id: u.id, blocked: !u.is_blocked });
+                    toast.success(u.is_blocked ? 'Account access restored' : 'Account blocked');
+                  } catch (err) { toast.error(err); }
+                }}>
+                {u.is_blocked ? <><CheckCircle2 className="h-4 w-4" />Unblock</> : <><Ban className="h-4 w-4" />Block</>}
+              </Button>
             </li>
           ))}
         </ul>
